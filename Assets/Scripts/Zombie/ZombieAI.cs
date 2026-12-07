@@ -8,7 +8,7 @@ public class ZombieAI : MonoBehaviour
     [Header("Target")]
     [SerializeField] private Transform player;
 
-    [SerializeField] private float detectionRange = 10;
+    //[SerializeField] private float detectionRange = 10;
 
     [Header("Combat")]
     [SerializeField] private float attackRange = 2;
@@ -22,6 +22,7 @@ public class ZombieAI : MonoBehaviour
     [Header("Investigation")]
     [SerializeField] private float investigationTime = 5;
     private ZombieHearing hearing;
+    private ZombieFOV fieldOfView;
     private Vector3 investigationPosition;
     private float investigationEndTime;
     private bool isInvestigating;
@@ -37,6 +38,7 @@ public class ZombieAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         hearing = GetComponent<ZombieHearing>();
+        fieldOfView = GetComponent<ZombieFOV>();
 
         BuildBehaviourTree();
     }
@@ -84,14 +86,13 @@ public class ZombieAI : MonoBehaviour
     // Check if the player is close enoough to chase
     private NodeState IsPlayerDetected()
     {
-        if (player == null)
+        if (player == null || fieldOfView == null)
         {
             return NodeState.Failure;
         }
 
-        float distance = Vector3.Distance(transform.position, player.position);
 
-        if (distance <= detectionRange)
+        if (fieldOfView.canSeePlayer)
         {
             stateText.text = "Player is detected";
             return NodeState.Success;
@@ -201,6 +202,11 @@ public class ZombieAI : MonoBehaviour
     public void SetPlayer(Transform target)
     {
         player = target;
+
+        if (fieldOfView != null)
+        {
+            fieldOfView.player = target.gameObject;
+        }
     }
 
     private void FacePlayer()
