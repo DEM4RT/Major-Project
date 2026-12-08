@@ -8,8 +8,6 @@ public class ZombieAI : MonoBehaviour
     [Header("Target")]
     [SerializeField] private Transform player;
 
-    //[SerializeField] private float detectionRange = 10;
-
     [Header("Combat")]
     [SerializeField] private float attackRange = 2;
     [SerializeField] private int attackDamage = 10;
@@ -21,13 +19,17 @@ public class ZombieAI : MonoBehaviour
 
     [Header("Investigation")]
     [SerializeField] private float investigationTime = 5;
+
+    [Header("Death")]
+    [SerializeField] private AnimationClip deathclip;
+
     private ZombieHearing hearing;
     private ZombieFOV fieldOfView;
+    private Animator animator;
+    private NavMeshAgent agent;
     private Vector3 investigationPosition;
     private float investigationEndTime;
     private bool isInvestigating;
-
-    private NavMeshAgent agent;
     private Node behaviourTree;
     private float nextAttackTime;
     private float nextWalkTime;
@@ -37,6 +39,7 @@ public class ZombieAI : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponent<Animator>();
         hearing = GetComponent<ZombieHearing>();
         fieldOfView = GetComponent<ZombieFOV>();
 
@@ -51,6 +54,8 @@ public class ZombieAI : MonoBehaviour
         }
 
         behaviourTree.Tick();
+
+        UpdateAnimations();
 
         stateText.text = stateText.text;
     }
@@ -150,6 +155,11 @@ public class ZombieAI : MonoBehaviour
         {
             nextAttackTime = Time.time + attackCooldown;
 
+            if (animator != null)
+            {
+                animator.SetTrigger("IsAttacking");
+            }
+
             PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
 
             if (playerHealth != null)
@@ -193,9 +203,22 @@ public class ZombieAI : MonoBehaviour
     public void Die()
     {
         isDead = true;
-        agent.isStopped = true;
-        agent.enabled = false;
-        Destroy(gameObject);
+
+        if (agent != null && agent.enabled)
+        {
+            if (agent.isOnNavMesh)
+            {
+                agent.isStopped = true;
+                agent.ResetPath();
+            }
+
+            agent.enabled = false;
+        }
+
+        animator.SetBool("IsDead", true);
+        Debug.Log("Death triggered: " + animator.GetBool("IsDead"));
+
+        Destroy(gameObject, deathclip.length);
     }
 
     // Set the player target for the zombie
@@ -259,5 +282,17 @@ public class ZombieAI : MonoBehaviour
         }
         stateText.text = "Investigating sound";
         return NodeState.Running;
+    }
+
+    private void UpdateAnimations()
+    {
+        if (animator == null || agent == null)
+        {
+            return;
+        }
+
+        float speed = agent.velocity.magnitude;
+
+        animator.SetFloat("Speed", speed);
     }
 }
