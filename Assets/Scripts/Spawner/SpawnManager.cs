@@ -7,8 +7,12 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Zombie Types")]
     [SerializeField] private GameObject[] zombiePrefab;
+
+    [Header("Spawn Settings")]
     [SerializeField] private float spawnRate = 5;
-    [SerializeField] private int zombiesPerWave;
+    [SerializeField] private int zombiesPerWave = 5;
+    [SerializeField] private int zombiesPerWaveIncrease = 2;
+    [SerializeField] private float roundDelay = 5;
 
     [Header("Spawn Points")]
     [SerializeField] private Transform[] spawnPoints;
@@ -16,7 +20,11 @@ public class SpawnManager : MonoBehaviour
     [Header("Player")]
     [SerializeField] private Transform player;
 
+    private int currentWave = 0;
+    private int zombiesAlive = 0;
+    private float roundTimer;
     private float spawnTimer;
+    private bool isSpawning = false;
 
     private void Awake()
     {
@@ -26,18 +34,31 @@ public class SpawnManager : MonoBehaviour
 
     private void Update()
     {
-        spawnTimer += Time.deltaTime;
-
-        if (spawnTimer >= spawnRate)
+        // Check if there are any zombies alive
+        if (isSpawning)
         {
-            spawnTimer = 0f;
-            SpawnWave();
+            return;
+        }
+
+        roundTimer += Time.deltaTime;
+
+        if (roundTimer >= roundDelay)
+        {
+            roundTimer = 0;
+            StartNextWave();
         }
     }
 
-    private void SpawnWave()
+    private void StartNextWave()
     {
-        for (int i = 0; i < zombiesPerWave; i++)
+        currentWave++;
+
+        isSpawning = true;
+        roundTimer = 0;
+
+        int zombieCount = zombiesPerWave + (currentWave - 1) * zombiesPerWaveIncrease;
+
+        for (int i = 0; i < zombieCount; i++)
         {
             SpawnZombies();
         }
@@ -54,11 +75,25 @@ public class SpawnManager : MonoBehaviour
         // Spawn zombie
         GameObject zombie = Instantiate(selectedZombie, spawnPoint.position, spawnPoint.rotation);
 
+        // Increment the number of zombies alive
+        zombiesAlive++;
+
         // Call the zombie spawned method
         stats.ZombiesSpawned();
 
         // Assign the player as the target
         ZombieAI zombieAI = zombie.GetComponent<ZombieAI>();
         zombieAI.SetPlayer(player);
+    }
+
+    public void ZombiesKilled()
+    {
+        zombiesAlive--;
+
+        if (zombiesAlive <= 0)
+        {
+            zombiesAlive = 0;
+            isSpawning = false;
+        }
     }
 }

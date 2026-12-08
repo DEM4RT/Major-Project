@@ -8,8 +8,11 @@ public class ZombieAI : MonoBehaviour
     [Header("Target")]
     [SerializeField] private Transform player;
 
+    [Header("Detection")]
+    [SerializeField] private float closeDetectRadius = 4;
+
     [Header("Combat")]
-    [SerializeField] private float attackRange = 2;
+    [SerializeField] private float attackRange = 3;
     [SerializeField] private int attackDamage = 10;
     [SerializeField] private float attackCooldown = 1;
 
@@ -23,6 +26,7 @@ public class ZombieAI : MonoBehaviour
     [Header("Death")]
     [SerializeField] private AnimationClip deathclip;
 
+    private SpawnManager spawnManager;
     private ZombieHearing hearing;
     private ZombieFOV fieldOfView;
     private Animator animator;
@@ -40,8 +44,13 @@ public class ZombieAI : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
+
+        agent.stoppingDistance = attackRange * 0.7f;
+        agent.autoBraking = true;
+
         hearing = GetComponent<ZombieHearing>();
         fieldOfView = GetComponent<ZombieFOV>();
+        spawnManager = FindAnyObjectByType<SpawnManager>();
 
         BuildBehaviourTree();
     }
@@ -96,8 +105,9 @@ public class ZombieAI : MonoBehaviour
             return NodeState.Failure;
         }
 
+        float distance = Vector3.Distance(transform.position, player.position);
 
-        if (fieldOfView.canSeePlayer)
+        if (fieldOfView.canSeePlayer || distance <= closeDetectRadius)
         {
             stateText.text = "Player is detected";
             return NodeState.Success;
@@ -129,6 +139,7 @@ public class ZombieAI : MonoBehaviour
     private NodeState ChasePlayer()
     {
         agent.isStopped = false;
+
         agent.SetDestination(player.position);
 
         FacePlayer();
@@ -145,8 +156,11 @@ public class ZombieAI : MonoBehaviour
         {
             return NodeState.Failure;
         }
-        
+
+        // Stop the zombie from moving while attacking
         agent.isStopped = true;
+        //agent.ResetPath();
+        //agent.velocity = Vector3.zero;
 
         FacePlayer();
 
@@ -160,7 +174,7 @@ public class ZombieAI : MonoBehaviour
                 animator.SetTrigger("IsAttacking");
             }
 
-            PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
+            PlayerHealth playerHealth = player.GetComponentInParent<PlayerHealth>();
 
             if (playerHealth != null)
             {
@@ -202,8 +216,21 @@ public class ZombieAI : MonoBehaviour
     // Stop the zombie from moving and attacking when it dies
     public void Die()
     {
+        // If the zombie is already dead, do nothing
+        if (isDead)
+        {
+            return;
+        }
+
+        // Set the zombie as dead
         isDead = true;
 
+        stateText.text = "Dead";
+
+        // Tell the spawn manager that a zombie has been killed 
+        spawnManager.ZombiesKilled();
+
+        // Stop the zombie from moving and attacking
         if (agent != null && agent.enabled)
         {
             if (agent.isOnNavMesh)
@@ -215,9 +242,11 @@ public class ZombieAI : MonoBehaviour
             agent.enabled = false;
         }
 
+        // Play the death animation
         animator.SetBool("IsDead", true);
         Debug.Log("Death triggered: " + animator.GetBool("IsDead"));
 
+        // Destroy the zombie after the death animation has finished
         Destroy(gameObject, deathclip.length);
     }
 

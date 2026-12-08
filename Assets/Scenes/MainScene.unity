@@ -1721,6 +1721,8 @@ MonoBehaviour:
   - {fileID: 1822232907292385359, guid: ec30bad6eefe7824396a0c197444c747, type: 3}
   spawnRate: 5
   zombiesPerWave: 1
+  zombiesPerWaveIncrease: 2
+  roundDelay: 10
   spawnPoints:
   - {fileID: 218804712}
   - {fileID: 943865996}
@@ -4447,6 +4449,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zombie
       objectReference: {fileID: 0}
+    - target: {fileID: 1822232907292385359, guid: ec30bad6eefe7824396a0c197444c747, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2972000715584263914, guid: ec30bad6eefe7824396a0c197444c747, type: 3}
       propertyPath: m_LocalPosition.x
       value: 19
@@ -4491,6 +4497,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1165383020}
+    - target: {fileID: 3442417202054455114, guid: ec30bad6eefe7824396a0c197444c747, type: 3}
+      propertyPath: attackRange
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4896989865956388635, guid: ec30bad6eefe7824396a0c197444c747, type: 3}
       propertyPath: player
       value: 
@@ -4767,7 +4777,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!33 &2677100259152531954
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -5130,6 +5140,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieAI
   player: {fileID: 1165383020}
+  closeDetectRadius: 4
   attackRange: 2
   attackDamage: 10
   attackCooldown: 1
