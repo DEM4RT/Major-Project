@@ -3,8 +3,6 @@ using System.Collections.Generic;
 
 public class SpawnManager : MonoBehaviour
 {
-    private StatsManager stats;
-
     [Header("Zombie Types")]
     [SerializeField] private GameObject[] zombiePrefab;
 
@@ -19,6 +17,8 @@ public class SpawnManager : MonoBehaviour
     [Header("Player")]
     [SerializeField] private Transform player;
 
+    private StatsManager stats;
+
     private int currentWave = 0;
     private int zombiesAlive = 0;
     private float roundTimer;
@@ -26,71 +26,91 @@ public class SpawnManager : MonoBehaviour
 
     private void Awake()
     {
-        // Find the stat manager gameobject
+        // Find the stat manager script in the scene
         stats = FindAnyObjectByType<StatsManager>();
     }
 
     private void Update()
     {
-        // Check if there are any zombies alive
+        // Check if the wave is currently active
         if (isSpawning)
         {
+            // Stop the timer from increaseing if zombies are alive
             return;
         }
 
+        // Increase the round timer
         roundTimer += Time.deltaTime;
 
+        // Check if enogh time has passed to start the next wave
         if (roundTimer >= roundDelay)
         {
+            // Reset the round timer
             roundTimer = 0;
+
+            // Start the next wave of zombies
             StartNextWave();
         }
     }
 
+    // Handle the waves
     private void StartNextWave()
     {
+        // Increase the wave number count
         currentWave++;
 
+        // Set to true so another wave cant spawn
         isSpawning = true;
+        // Reset the round timer
         roundTimer = 0;
 
+        // Calculate the number of zombies to spawn based on the current wave
         int zombieCount = zombiesPerWave + (currentWave - 1) * zombiesPerWaveIncrease;
 
+        // Repeate the spawning process for the required number of zombies
         for (int i = 0; i < zombieCount; i++)
         {
+            // Spawn a zombie
             SpawnZombies();
         }
     }
 
+    // Handle the spawning of a zombie
     private void SpawnZombies()
     {
-        // Select a random prefab
+        // Select a random zombie prefab to spawn from the array
         GameObject selectedZombie = zombiePrefab[Random.Range(0, zombiePrefab.Length)];
         
-        // Select a random spawn point
+        // Select a random spawn point from the array
         Transform spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
-        // Spawn zombie
+        // Spawn zombie in the scene
         GameObject zombie = Instantiate(selectedZombie, spawnPoint.position, spawnPoint.rotation);
 
-        // Increment the number of zombies alive
+        // Increase the number of zombies alive
         zombiesAlive++;
 
-        // Call the zombie spawned method
+        // Update the stats to record a zombie has spawned
         stats.ZombiesSpawned();
 
-        // Assign the player as the target
+        // Get the zombieAI script attached to the spawned zombie
         ZombieAI zombieAI = zombie.GetComponent<ZombieAI>();
+        // Assign the player as the target
         zombieAI.SetPlayer(player);
     }
 
+    // Call when zombie is killed
     public void ZombiesKilled()
     {
+        // Decrease the number of zombies alive
         zombiesAlive--;
 
+        // Check if all zombies in the wave have been killed
         if (zombiesAlive <= 0)
         {
+            // Make sure the count doesnt go below 0
             zombiesAlive = 0;
+            // Set the spawning to false so the next wave can begin
             isSpawning = false;
         }
     }

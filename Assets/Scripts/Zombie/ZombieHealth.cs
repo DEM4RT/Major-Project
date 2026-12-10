@@ -2,13 +2,14 @@ using UnityEngine;
 
 public class ZombieHealth : MonoBehaviour
 {
+    [Header ("Health Settings")]
+    public float maxHealth = 100;
+    public float currentHealth;
+
     private StatsManager stats;
     private ZombieAI zombieAI;
     private Animator animator;
 
-    [Header ("Health Settings")]
-    public float maxHealth = 100;
-    public float currentHealth;
 
     private void Awake()
     {
@@ -16,12 +17,13 @@ public class ZombieHealth : MonoBehaviour
         stats = FindAnyObjectByType<StatsManager>();
         // Find the zombie AI script
         zombieAI = GetComponent<ZombieAI>();
+        // Find the animator component
         animator = GetComponentInChildren<Animator>();
     }
 
     private void Start()
     {
-        // Set the current health to 100
+        // Set the zombies current health to its max health
         currentHealth = maxHealth;
     }
 
@@ -30,18 +32,20 @@ public class ZombieHealth : MonoBehaviour
         // Decrease the current health by amount of damage dealt
         currentHealth -= amount;
         
-        // Call shots hit method
+        // Update the stats record to increase the shots hit
         stats.ShotHit();
-        // Call damage dealt method 
+        // Update the stats to record how much damage was dealt
         stats.DamageDealt(amount);
 
+        // Play the hit animation
         animator.SetTrigger("IsHit");
 
-        // If the current health is 0, run die to remove the zombie from the scene
+        // Check if the current health is 0 or less
         if (currentHealth <= 0)
         {
-            // Call zombies killed method
+            // Update the amount of zombies killed in the stats
             stats.ZombiesKilled();
+            // Call the die method
             Die();
         }
     }
@@ -50,7 +54,7 @@ public class ZombieHealth : MonoBehaviour
     {
         Debug.Log("Zombie is dead!");
 
-        // Remove the zombie from the scene
+        // Call the die method in ZombieAI script to remove the zombie
         zombieAI.Die();
     }
 }

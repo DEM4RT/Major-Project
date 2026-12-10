@@ -45,8 +45,7 @@ public class ZombieAI : MonoBehaviour
     {
         // Reference to navmesh agent
         agent = GetComponent<NavMeshAgent>();
-        // Reference to the player health script
-        playerHealth = player.GetComponentInParent<PlayerHealth>();
+
         // Reference to animator
         animator = GetComponent<Animator>();
 
@@ -275,6 +274,10 @@ public class ZombieAI : MonoBehaviour
     {
         // Store the players position so the zombie can detect, chase, and attack the player
         player = target;
+
+        // Reference to the player health script
+        playerHealth = player.GetComponentInParent<PlayerHealth>();
+
         // Set the player game object for the field of view script so it can detect the player
         fieldOfView.player = target.gameObject;
     }
