@@ -9,7 +9,6 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private GameObject[] zombiePrefab;
 
     [Header("Spawn Settings")]
-    [SerializeField] private float spawnRate = 5;
     [SerializeField] private int zombiesPerWave = 5;
     [SerializeField] private int zombiesPerWaveIncrease = 2;
     [SerializeField] private float roundDelay = 5;
@@ -23,7 +22,6 @@ public class SpawnManager : MonoBehaviour
     private int currentWave = 0;
     private int zombiesAlive = 0;
     private float roundTimer;
-    private float spawnTimer;
     private bool isSpawning = false;
 
     private void Awake()
