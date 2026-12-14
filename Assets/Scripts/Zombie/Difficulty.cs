@@ -78,8 +78,10 @@ public class Difficulty : MonoBehaviour
         }
     }
 
+    // Called when the zombie gameobject is destroyed
     private void OnDestroy()
     {
+        // Remove this zombie from the list
         statsManager.RemoveZombie(this);
     }
 }

@@ -17,13 +17,16 @@ public class PlayerMovement : MonoBehaviour
         // Get the Rigidbody component and freeze rotation
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
-
-        // Lock the cursor to the center of the screen
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     void Update()
     {
+        // Stop the player from looking around if the games paused
+        if (Time.timeScale == 0)
+        {
+            return;
+        }
+        
         // Look
         float mouseX = Input.GetAxis("Mouse X") * lookSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * lookSensitivity;

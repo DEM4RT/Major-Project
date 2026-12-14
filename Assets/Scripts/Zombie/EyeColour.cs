@@ -12,8 +12,6 @@ public class EyeColour : MonoBehaviour
 
     public void SetColour(int colour)
     {
-        if (rend == null) return;
-
         // Get the eye material (element 1)
         Material eyeMaterial = rend.materials[1];
 
@@ -23,22 +21,22 @@ public class EyeColour : MonoBehaviour
         switch (colour)
         {
             case 1:
+                // Green
                 newColour = Color.green;
                 break;
 
             case 2:
-                newColour = new Color(1f, 0.5f, 0f);
+                // Orange
+                newColour = Color.orange;
                 break;
 
             case 3:
+                // Red
                 newColour = Color.red;
                 break;
         }
 
         // Apply the new colour to the URP/Lit Base Color
         eyeMaterial.SetColor("_BaseColor", newColour);
-
-        // Debug the applied colour
-        Debug.Log("Applied eye colour: " + eyeMaterial.GetColor("_BaseColor"));
     }
 }

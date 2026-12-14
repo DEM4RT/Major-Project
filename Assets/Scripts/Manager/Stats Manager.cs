@@ -10,6 +10,9 @@ public class StatsManager : MonoBehaviour
     // Reference to the spawn manager script
     [SerializeField] private SpawnManager spawnManager;
 
+    // Reference to the difficulty HUD display
+    [SerializeField] private DifficultyDisplay difficultyDisplay;
+
     [Header("Health")]
     public float playersCurrentHealth;
     public float lowestHealthReached;
@@ -42,6 +45,9 @@ public class StatsManager : MonoBehaviour
     {
         // On start, lowest health reached is equivalent to the current health
         lowestHealthReached = playerHealth.currentHealth;
+
+        // Set the starting difficulty colour on the HUD
+        difficultyDisplay.SetDifficultyColour(currentDifficulty);
     }
     public void Update()
     {
@@ -133,9 +139,10 @@ public class StatsManager : MonoBehaviour
     // Kills Per Minute
     public void KPM()
     {
-        // Kills per minute = Total kills / Time played
+        // Only calculate the KMP if some time has passed
         if (timePlayed > 0)
         {
+            // Kills per minute = Total kills / Time played in minutes
             killsPerMinute = zombiesKilled / (timePlayed / 60);
         }
 
@@ -168,17 +175,21 @@ public class StatsManager : MonoBehaviour
         }
     }
 
-    // Update the difficulty of all the active zombies
+    // Update the difficulty level of all the active zombies
     public void UpdateZombieDifficulty(int newDifficulty)
     {
-        // Update the current game difficulty
+        // Store the new difficulty as the current game difficulty
         currentDifficulty = newDifficulty;
 
-        // Update all existing zombies
+        // Update the difficulty colour on the HUD
+        difficultyDisplay.SetDifficultyColour(currentDifficulty);
+
+        // Loop through all existing zombies in the list
         foreach (Difficulty zombie in zombies)
         {
             if (zombie != null)
             {
+                // Add the current difficulty to the zombie
                 zombie.SetDifficulty(currentDifficulty);
             }
         }
@@ -187,8 +198,10 @@ public class StatsManager : MonoBehaviour
     // Register newly spawned zombies
     public void AddZombie(Difficulty zombie)
     {
+        // Check if the zombie is not already in the list of active zombies
         if (!zombies.Contains(zombie))
         {
+            // Add the new zombie to the list
             zombies.Add(zombie);
 
             // Apply the games current difficulty to new zombie
@@ -196,8 +209,10 @@ public class StatsManager : MonoBehaviour
         }
     }
 
+    // Remove zombie from the list of currently active zombies
     public void RemoveZombie(Difficulty zombie)
     {
+        // Remove the specified zombie from the list
         zombies.Remove(zombie);
     }
 
