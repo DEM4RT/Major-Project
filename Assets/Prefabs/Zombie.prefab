@@ -369,6 +369,8 @@ GameObject:
   - component: {fileID: 220960206523572825}
   - component: {fileID: 2013471098254825840}
   - component: {fileID: 4896989865956388635}
+  - component: {fileID: 7428024182169907113}
+  - component: {fileID: 4118720485894226803}
   m_Layer: 0
   m_Name: Zombie
   m_TagString: Enemy
@@ -482,6 +484,7 @@ MonoBehaviour:
   walkInterval: 4
   investigationTime: 5
   deathclip: {fileID: -203655887218126122, guid: ec7e4d473c810794b82a6bdacbd7004b, type: 3}
+  agent: {fileID: 0}
   stateText: {fileID: 7532736323288510568}
 --- !u!114 &220960206523572825
 MonoBehaviour:
@@ -532,6 +535,30 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   canSeePlayer: 0
+--- !u!114 &7428024182169907113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822232907292385359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906bde66b406f88468bb7615a45fa30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeColour
+--- !u!114 &4118720485894226803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822232907292385359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3575f4c1c9037c343b4122223546cbca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Difficulty
 --- !u!1 &1922985980319151328
 GameObject:
   m_ObjectHideFlags: 0
@@ -1445,7 +1472,7 @@ SkinnedMeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 1cef3382fdcf7af4d8520c90e7e23d69, type: 2}
-  - {fileID: 2100000, guid: ffcd02750402e264babfe88a9b5f9422, type: 2}
+  - {fileID: 2100000, guid: 853c2eb90e43bc4479f07b9ec4ad94d9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

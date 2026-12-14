@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,7 +14,7 @@ public class ZombieAI : MonoBehaviour
 
     [Header("Combat")]
     [SerializeField] private float attackRange = 3;
-    [SerializeField] private int attackDamage = 10;
+    [SerializeField] public float attackDamage = 10;
     [SerializeField] private float attackCooldown = 1;
 
     [Header("Movement")]
@@ -31,7 +32,8 @@ public class ZombieAI : MonoBehaviour
     private ZombieHearing hearing;
     private ZombieFOV fieldOfView;
     private Animator animator;
-    private NavMeshAgent agent;
+    public NavMeshAgent agent;
+    private StatsManager stats;
     private Vector3 investigationPosition;
     private float investigationEndTime;
     private bool isInvestigating;
@@ -60,6 +62,8 @@ public class ZombieAI : MonoBehaviour
         fieldOfView = GetComponent<ZombieFOV>();
         // Find the spawn manager
         spawnManager = FindAnyObjectByType<SpawnManager>();
+        // Find the stats manager
+        stats = FindAnyObjectByType<StatsManager>();
 
         // Create the behavior tree
         BuildBehaviourTree();
@@ -246,6 +250,9 @@ public class ZombieAI : MonoBehaviour
 
         // Tell the spawn manager that a zombie has been killed so the zombie count can be updated
         spawnManager.ZombiesKilled();
+
+        // Update the amount of zombies killed in the stats
+        stats.TotalZombiesKilled();
 
         // Check if the navmesh agent is enabled before trying to stop it
         if (agent.enabled)

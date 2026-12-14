@@ -44,7 +44,7 @@ public class ZombieHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             // Update the amount of zombies killed in the stats
-            stats.ZombiesKilled();
+            //stats.TotalZombiesKilled();
             // Call the die method
             Die();
         }

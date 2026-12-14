@@ -20,7 +20,7 @@ public class SpawnManager : MonoBehaviour
     private StatsManager stats;
 
     private int currentWave = 0;
-    private int zombiesAlive = 0;
+    public int zombiesAlive = 0;
     private float roundTimer;
     private bool isSpawning = false;
 

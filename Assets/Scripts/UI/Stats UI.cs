@@ -22,6 +22,7 @@ public class StatsUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI damageDealtText;
     [SerializeField] private TextMeshProUGUI damageTakenText;
     [SerializeField] private TextMeshProUGUI reloadCountText;
+    [SerializeField] private TextMeshProUGUI kPMText;
 
     [Header("Zombie Stats")]
     [SerializeField] private TextMeshProUGUI zombiesRemainingText;
@@ -53,11 +54,12 @@ public class StatsUI : MonoBehaviour
         damageDealtText.text = "Damage Dealth: " + statsManager.damageDealt;
         damageTakenText.text = "Damage Taken: " + statsManager.damageTaken;
         reloadCountText.text = "Amount of times reloaded: " + statsManager.reloadCount;
+        kPMText.text = "Kills per minute: " + statsManager.killsPerMinute.ToString("F2");
 
         // Display zombie stats
         zombiesRemainingText.text = "Zombies Remaining: " + statsManager.zombiesRemaining;
         zombiesSpawnedText.text = "Zombies Spawned: " + statsManager.zombiesSpawned;
-        zombiesKilledText.text = "Zombies Killed: " + statsManager.zombiesKilled;
+        zombiesKilledText.text = "Total Zombies Killed: " + statsManager.zombiesKilled;
         zombieHitsText.text = "Zombies Successful Hits: " + statsManager.zombieHits;
     }
 
