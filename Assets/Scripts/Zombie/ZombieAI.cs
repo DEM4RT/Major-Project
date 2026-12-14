@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -15,7 +14,7 @@ public class ZombieAI : MonoBehaviour
     [Header("Combat")]
     [SerializeField] private float attackRange = 3;
     [SerializeField] public float attackDamage = 10;
-    [SerializeField] private float attackCooldown = 1;
+    //[SerializeField] private float attackCooldown = 1;
 
     [Header("Movement")]
     [SerializeField] private float walkRadius = 8;
@@ -24,8 +23,9 @@ public class ZombieAI : MonoBehaviour
     [Header("Investigation")]
     [SerializeField] private float investigationTime = 5;
 
-    [Header("Death")]
-    [SerializeField] private AnimationClip deathclip;
+    [Header("Animations")]
+    [SerializeField] private AnimationClip deathClip;
+    [SerializeField] private AnimationClip attackClip;
 
     private PlayerHealth playerHealth;
     private SpawnManager spawnManager;
@@ -182,17 +182,17 @@ public class ZombieAI : MonoBehaviour
         // Check if the attack cooldown has finished
         if (Time.time >= nextAttackTime)
         {
-            // Set the next time the zombie is allowed to attack
-            nextAttackTime = Time.time + attackCooldown;
-
             // Play the attack animation
             animator.SetTrigger("IsAttacking");
 
-            // Update the zombies state text to show that it is attacking the player
-            stateText.text = "Attacking player";
-
             // Deal damage to the player
             playerHealth.TakeDamage(attackDamage);
+
+            // Set the next time the zombie is allowed to attack to the length of the animation
+            nextAttackTime = Time.time + attackClip.length;
+
+            // Update the zombies state text to show that it is attacking the player
+            stateText.text = "Attacking player";
         }
         // Return running to allow the zombie to continue attacking the player until another behavior takes over
         return NodeState.Running;
@@ -273,7 +273,7 @@ public class ZombieAI : MonoBehaviour
         animator.SetBool("IsDead", true);
 
         // Destroy the zombies game object once the death animation has finished
-        Destroy(gameObject, deathclip.length);
+        Destroy(gameObject, deathClip.length);
     }
 
     // Set the player target for the zombie

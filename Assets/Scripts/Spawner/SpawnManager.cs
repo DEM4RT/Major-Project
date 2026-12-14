@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class SpawnManager : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Player")]
     [SerializeField] private Transform player;
+
+    [Header("Wave Count")]
+    [SerializeField] private TextMeshProUGUI waveCount;
 
     private StatsManager stats;
 
@@ -50,6 +54,9 @@ public class SpawnManager : MonoBehaviour
 
             // Start the next wave of zombies
             StartNextWave();
+
+            // Update wave count ui text
+            waveCount.text = "Wave: " + currentWave;
         }
     }
 

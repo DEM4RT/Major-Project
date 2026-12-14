@@ -479,12 +479,12 @@ MonoBehaviour:
   closeDetectRadius: 4
   attackRange: 3
   attackDamage: 10
-  attackCooldown: 1
   walkRadius: 30
   walkInterval: 4
   investigationTime: 5
-  deathclip: {fileID: -203655887218126122, guid: ec7e4d473c810794b82a6bdacbd7004b, type: 3}
-  agent: {fileID: 0}
+  deathClip: {fileID: -203655887218126122, guid: ec7e4d473c810794b82a6bdacbd7004b, type: 3}
+  attackClip: {fileID: -203655887218126122, guid: 0a5b178e9e58b984f8223be3f690b656, type: 3}
+  agent: {fileID: 6681050848761465972}
   stateText: {fileID: 7532736323288510568}
 --- !u!114 &220960206523572825
 MonoBehaviour:
@@ -1371,6 +1371,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
   healthFill: {fileID: 6665103937093829332}
+  isPlayer: 0
 --- !u!114 &1243509917944834985
 MonoBehaviour:
   m_ObjectHideFlags: 0
